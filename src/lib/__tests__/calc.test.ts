@@ -69,3 +69,25 @@ describe("format angka Indonesia", () => {
   });
   it("durasi j:mm:ss", () => expect(fmtHMS(4921)).toBe("1:22:01"));
 });
+
+import { previousText, sessionVolume } from "../summary";
+
+describe("ringkasan sesi", () => {
+  it("acuan sesi lalu", () => {
+    const w = (weight: number, reps: number) => ({ weight, reps, seconds: 0, each: 0, kind: "weight" as const });
+    expect(previousText([w(30, 10), w(30, 10), w(30, 8)])).toBe("30 kg × 10, 10, 8");
+    expect(previousText([w(10, 13), w(10, 8), w(13, 10)])).toBe("10 kg × 13, 8 · 13 kg × 10");
+    expect(previousText([{ weight: 15, reps: 10, seconds: 0, each: 1, kind: "weight" }])).toBe("15 kg each × 10");
+    expect(previousText([{ weight: 0, reps: 0, seconds: 60, each: 0, kind: "time" }, { weight: 0, reps: 0, seconds: 45, each: 0, kind: "time" }])).toBe("60, 45 dtk");
+    expect(previousText([])).toBeNull();
+  });
+  it("volume sesi mengabaikan set durasi dan menghitung Each", () => {
+    expect(
+      sessionVolume([
+        { weight: 15, reps: 10, each: 1, kind: "weight" },
+        { weight: 40, reps: 10, each: 0, kind: "weight" },
+        { weight: 0, reps: 0, each: 0, kind: "time" },
+      ]),
+    ).toBe(700);
+  });
+});
