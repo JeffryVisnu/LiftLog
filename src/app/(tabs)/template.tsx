@@ -27,6 +27,7 @@ import {
 } from "../../db/templates";
 import { showUndo } from "../../store/snackbar";
 import { bumpData } from "../../store/dataVersion";
+import { syncReminders } from "../../lib/reminders";
 import { exerciseDetail, DAY_LONG } from "../../lib/describe";
 import type { Template, TemplateExercise } from "../../lib/types";
 
@@ -92,12 +93,14 @@ export default function TemplateScreen() {
     const snap = await deleteTemplate(selected.id);
     await loadTemplates();
     bumpData();
+    syncReminders().catch(() => {});
     if (snap)
       showUndo(`${snap.template.name} dihapus`, async () => {
         await restoreTemplate(snap);
         await loadTemplates();
         setSelectedId(snap.template.id);
         bumpData();
+        syncReminders().catch(() => {});
       }, SNACK_BOTTOM);
   };
 
@@ -209,6 +212,7 @@ export default function TemplateScreen() {
               setRenaming(null);
               loadTemplates();
               bumpData();
+              syncReminders().catch(() => {});
             }}
           >
             Simpan

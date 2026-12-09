@@ -22,13 +22,13 @@ export function Field({ label, numeric, style, ...rest }: TextInputProps & { lab
 }
 
 /** Stepper − n + dengan target 56px. */
-export function Stepper({ label, value, onChange, min = 1, max = 10 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number }) {
+export function Stepper({ label, value, onChange, min = 1, max = 10, step = 1 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number; step?: number }) {
   const btn = (d: number, icon: string) => (
     <Text
       variant="num-lg"
       accessibilityRole="button"
       accessibilityLabel={`${d > 0 ? "Tambah" : "Kurangi"} ${label}`}
-      onPress={() => onChange(Math.min(max, Math.max(min, value + d)))}
+      onPress={() => onChange(Math.min(max, Math.max(min, value + d * step)))}
       style={styles.stepBtn}
     >
       {icon}
@@ -42,7 +42,7 @@ export function Stepper({ label, value, onChange, min = 1, max = 10 }: { label: 
       <View style={styles.stepper}>
         {btn(-1, "−")}
         <Text variant="num-lg" style={{ flex: 1, textAlign: "center" }}>
-          {value}
+          {step > 1 ? String(value).padStart(2, "0") : value}
         </Text>
         {btn(1, "+")}
       </View>

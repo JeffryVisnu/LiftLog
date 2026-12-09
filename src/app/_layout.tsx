@@ -16,6 +16,7 @@ import {
 import { theme } from "../theme/theme";
 import { getDb } from "../db";
 import { SnackbarHost } from "../components/Snackbar";
+import { syncReminders } from "../lib/reminders";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -32,7 +33,10 @@ export default function RootLayout() {
 
   useEffect(() => {
     getDb()
-      .then(() => setDbReady(true))
+      .then(() => {
+        setDbReady(true);
+        syncReminders().catch(() => {});
+      })
       .catch((e) => setDbError(String(e?.message ?? e)));
   }, []);
 
