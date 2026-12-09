@@ -15,6 +15,7 @@ import {
 } from "@expo-google-fonts/montserrat";
 import { theme } from "../theme/theme";
 import { getDb } from "../db";
+import { SnackbarHost } from "../components/Snackbar";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -58,6 +59,7 @@ export default function RootLayout() {
           <Stack.Screen name="recap/[id]" />
           <Stack.Screen name="pengaturan" />
         </Stack>
+        <SnackbarHost />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
