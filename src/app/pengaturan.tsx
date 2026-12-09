@@ -33,7 +33,6 @@ export default function Pengaturan() {
   const [timeEdit, setTimeEdit] = useState<{ h: number; m: number } | null>(null);
   const [autoRest, setAutoRest] = useState(false);
   const [restSeconds, setRestSeconds] = useState("90");
-  const [unit, setUnit] = useState<"kg" | "lb">("kg");
   const [exporting, setExporting] = useState<null | "csv" | "json">(null);
   const toast = (m: string) => useSnackbar.getState().show(m);
 
@@ -43,7 +42,6 @@ export default function Pengaturan() {
     setTime(await getSetting("reminder_time", "17:30"));
     setAutoRest((await getSetting("auto_rest", "0")) === "1");
     setRestSeconds(await getSetting("rest_seconds", "90"));
-    setUnit((await getSetting("unit", "kg")) as "kg" | "lb");
   }, []);
   useEffect(() => {
     load();
@@ -189,20 +187,6 @@ export default function Pengaturan() {
                 ]}
               />
             </View>
-            <SettingRow title="Satuan" description={unit === "lb" ? "Data tetap dicatat dalam kg; tampilan lb belum tersedia." : "Semua beban dicatat dalam kg."}>
-              <SegmentedControl
-                label="Satuan"
-                value={unit}
-                onChange={async (v) => {
-                  setUnit(v);
-                  await setSetting("unit", v);
-                }}
-                options={[
-                  { value: "kg", label: "kg" },
-                  { value: "lb", label: "lb" },
-                ]}
-              />
-            </SettingRow>
           </SettingCard>
         </View>
 

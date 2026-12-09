@@ -9,9 +9,9 @@ const DAY = 86_400_000;
 const PR_TRACKED = ["Flat DB Press", "Shoulder Press", "Lat Pulldown", "Calf Raise"];
 
 // Volume per minggu (DESIGN.md > Analisis), mulai Senin 8 minggu lalu. Minggu terakhir = berjalan.
-const WEEK_VOLUMES = [23150, 24800, 26420, 28910, 25640, 19870, 24232, 6420];
+const WEEK_VOLUMES = [23150, 24800, 26420, 28910, 25640, 19870, 24687, 6420];
 // Sesi yang volumenya disebut eksplisit di Data Contoh (minggu ke-6 dan ke-7).
-const FIXED = { chest6: 6050, leg6: 14380, back6: 3802, chest7: 6420 };
+const FIXED = { chest6: 6050, leg6: 14380, back6: 4257, chest7: 6420 };
 
 function mondayOfThisWeek(now: Date): Date {
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -107,9 +107,9 @@ function recapBack(): GenExercise[] {
     mk(f("Cable Row"), [[7, 20], [6, 20], [5, 20]]),
     mk(f("Rear Delt Fly"), [[10, 20], [15, 20]]),
     mk(f("Face Pull"), [[10, 25], [8, 25], [8, 25], [8, 25]]),
-    // Tabel Recap memakai volume tanpa Each (3.802 kg), jadi Hammer dan Forearm dicatat tanpa Each.
     mk(f("Hammer Curl"), [[13, 10], [8, 10], [7, 10], [10, 13], [10, 13], [9, 13]]),
-    mk(f("Forearm Curl"), [[9, 17.5], [10, 17.5], [7, 17.5]]),
+    // Forearm Curl memakai Each: volume dihitung dua kali (total sesi 4.257 kg).
+    mk(f("Forearm Curl"), [[9, 17.5], [10, 17.5], [7, 17.5]], true),
   ];
 }
 
@@ -180,7 +180,6 @@ export async function seedIfEmpty(db: SQLiteDatabase): Promise<void> {
     }
 
     const defaults: [string, string][] = [
-      ["unit", "kg"],
       ["reminder_on", "0"],
       ["reminder_time", "17:30"],
       ["auto_rest", "0"],

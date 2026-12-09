@@ -41,13 +41,13 @@ describe("seed", () => {
     const sessions = [...db.tables.sessions].sort((a, b) => a.started_at - b.started_at);
     const vols = sessions.map((s) => volBySession.get(s.id) ?? 0);
     // Empat sesi terbaru: 30 Nov, 2 Des, 4 Des, 7 Des
-    expect(vols.slice(-4)).toEqual([6050, 14380, 3802, 6420]);
+    expect(vols.slice(-4)).toEqual([6050, 14380, 4257, 6420]);
 
     // Volume per minggu (3 sesi/minggu, minggu terakhir 1 sesi)
     const weeks: number[] = [];
     for (let w = 0; w < 7; w++) weeks.push(vols.slice(w * 3, w * 3 + 3).reduce((a, b) => a + b, 0));
     weeks.push(vols[21]);
-    const target = [23150, 24800, 26420, 28910, 25640, 19870, 24232, 6420];
+    const target = [23150, 24800, 26420, 28910, 25640, 19870, 24687, 6420];
     weeks.forEach((v, i) => expect(Math.abs(v - target[i])).toBeLessThanOrEqual(20));
 
     const prs = db.tables.session_sets.filter((s) => s.is_pr).map((s) => `${s.exercise_name} ${s.weight}x${s.reps}`);

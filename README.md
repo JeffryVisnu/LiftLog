@@ -90,6 +90,5 @@ src/lib/                Perhitungan (volume, Est. 1RM, PR, analisis), format ang
 
 ## Keterbatasan versi ini
 
-- Satuan lb bisa dipilih di Pengaturan, tetapi semua angka masih ditampilkan dan dicatat dalam kg.
 - Belum ada impor data dari file ekspor.
 - Ikon aplikasi masih ikon bawaan Expo (`assets/`).

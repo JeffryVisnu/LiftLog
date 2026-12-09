@@ -261,7 +261,7 @@ Chip berbentuk pil untuk memilih satu opsi atau menyalakan satu pengaturan kecil
 
 ## SegmentedControl
 
-Kontrol segmen untuk memilih satu dari dua atau tiga opsi singkat, misalnya satuan (kg, lb) dan rentang waktu Analisis (8 mgg, 3 bln, 6 bln).
+Kontrol segmen untuk memilih satu dari dua atau tiga opsi singkat, misalnya rentang waktu Analisis (8 mgg, 3 bln, 6 bln) dan durasi istirahat (60, 90, 120 dtk).
 
 - Props: `options` (`[{value, label}]`), `value` atau `defaultValue`, `onChange`, `label` (nama aksesibel grup).
 - Segmen terpilih memakai `primary-muted` dengan border `primary`; kontainer memakai border `line-strong`.
@@ -281,7 +281,7 @@ Saklar untuk pengaturan yang langsung berlaku, seperti pengingat latihan dan tim
 
 Satu baris set: nomor, field beban (kg), field reps dan tombol centang. Ini komponen yang paling sering disentuh, jadi semua targetnya 56px.
 
-- Props: `index`, `kind` (`weight` atau `time`), `weight`, `reps`, `seconds`, `unit` (default `kg`), `done`, `active`, `prefilled`, `onWeight`, `onReps`, `onToggle`.
+- Props: `index`, `kind` (`weight` atau `time`), `weight`, `reps`, `seconds`, `done`, `active`, `prefilled`, `onWeight`, `onReps`, `onToggle`.
 - Nilai awal diisi dari sesi lalu dan ditandai `prefilled` (teks `text-muted`). Mengubah nilai atau mencentang menjadikannya putih. Kasus umum, mengulang beban yang sama, hanya butuh satu tap pada centang.
 - Baris `active` (set berikutnya yang belum selesai) memakai `card-raised` dengan border `primary`. Baris `done` mewarnai field dengan `primary-muted` dan centang `primary`.
 - Satuan ditulis di kepala kolom (Kg, Kg/tangan, Reps, Detik), tidak di dalam field, agar angka punya ruang penuh.
@@ -294,7 +294,7 @@ Satu baris set: nomor, field beban (kg), field reps dan tombol centang. Ini komp
 Kartu satu gerakan di layar Sesi Latihan: nama, hitungan set selesai, chip `Each`, acuan sesi lalu, daftar `SetRow` dan `+ Set`.
 
 - Props: `name` (bahasa Inggris, tidak diterjemahkan), `kind` (`weight` default, `time` untuk Plank dan Side Plank), `previous` (teks acuan, misalnya "30 kg × 10, 10, 8"), `defaultSets` (`[{weight, reps, done}]`), `each`, `eachable` (`false` untuk mesin dan cable: Leg Curl, Pec Deck, Lat Pulldown; otomatis mati untuk `time`), `defaultOpen`.
-- Tanpa `previous` (gerakan baru) kartu menulis "Belum ada sesi lalu. Isi beban awal." dan field dibiarkan kosong.
+- Tanpa `previous` (gerakan baru) kartu menulis "Belum ada sesi lalu. Isi beban awal." dan field dibiarkan kosong. Beban default dari template tidak dipakai untuk mengisi field; acuan hanya dari sesi lalu.
 - Hanya satu kartu terbuka dalam satu waktu; mencentang set terakhir menutup kartu dan membuka berikutnya. Kartu yang selesai menampilkan hitungan (3/3) berwarna `primary`.
 - Acuan sesi lalu selalu terlihat, juga saat kartu tertutup, supaya beban bisa dipilih tanpa membuka riwayat.
 - `+ Set` menyalin beban dan reps set terakhir sebagai nilai awal. `Each` menyala: kepala kolom menjadi "Beban / tangan" dan volume dihitung dua kali.
@@ -488,7 +488,7 @@ Dibuka dari template hari itu. Atas: tombol tutup, nama template, waktu berjalan
 - `Selesai` menyimpan sesi ke Riwayat dan membuka layar Recap Sesi. Set yang belum dicentang tidak dihitung; bila masih ada, muncul konfirmasi "3 set belum dicentang. Tetap selesai?".
 - Tombol tutup (X) meminta konfirmasi "Akhiri tanpa menyimpan?". Sesi berjalan tersimpan sementara bila aplikasi tertutup atau ponsel terkunci.
 - `+ Tambah Gerakan` di bawah daftar menambah gerakan untuk sesi ini saja. Gerakan berdurasi (Plank) memakai satu field detik.
-- Gerakan tanpa data sesi lalu menampilkan "Belum ada sesi lalu. Isi beban awal." dengan field kosong.
+- Gerakan tanpa data sesi lalu menampilkan "Belum ada sesi lalu. Isi beban awal." dengan field kosong (beban default template tidak dipakai sebagai isian).
 
 ## 3. Template
 
@@ -508,13 +508,13 @@ Panel bertumpuk, setiap panel punya judul, legend, dan label untuk data tertingg
 
 1. **Progres beban**: pemilih gerakan (`Chip`), `LineChart` beban teratas per sesi, titik PR berwarna `accent` dengan label, dan satu baris Est. 1RM.
 2. **Volume per minggu**: `BarChart` delapan minggu; bar tertinggi `accent`, terendah `chart-2`, minggu berjalan berupa garis putus-putus.
-3. **Volume per kelompok otot**: `HBarList` persentase empat minggu terakhir.
+3. **Volume per kelompok otot**: `HBarList` persentase volume dalam rentang yang dipilih.
 4. **Konsistensi**: `ConsistencyGrid` enam minggu terakhir.
 5. **Daftar PR**: baris per gerakan dengan beban × reps, Est. 1RM dan tanggal.
 
 ## 6. Pengaturan
 
-Daftar `SettingRow` dalam kartu: jadwal hari latihan (`Chip` Sen sampai Min dengan template per hari), pengingat (`Toggle` dan jam notifikasi pada hari latihan), timer istirahat otomatis (`Toggle`, mati default, durasi), satuan (`SegmentedControl` kg dan lb, kg terpilih) dan ekspor data (`Button` CSV dan JSON). Perubahan tersimpan langsung; tidak ada tombol simpan.
+Daftar `SettingRow` dalam kartu: jadwal hari latihan (`Chip` Sen sampai Min dengan template per hari), pengingat (`Toggle` dan jam notifikasi pada hari latihan), timer istirahat otomatis (`Toggle`, mati default, durasi) dan ekspor data (`Button` CSV dan JSON). Perubahan tersimpan langsung; tidak ada tombol simpan. Tidak ada pilihan satuan: aplikasi hanya memakai kg.
 
 ## 7. Recap Sesi
 
@@ -531,6 +531,8 @@ Muncul setelah `Selesai` dan dibuka lagi dari detail sesi di Riwayat. Tujuannya 
 
 Pakai data ini di setiap contoh layar dan komponen. Satuan kg; "each" berarti per tangan. Tanggal dalam konteks: Rabu, 9 Des 2026; jadwal Senin, Rabu, Jumat.
 
+Di aplikasi, seed menghitung tanggal dari minggu berjalan saat pertama kali dibuka: Senin minggu ini berperan sebagai 7 Des, dan seluruh riwayat bergeser mengikutinya. Bila aplikasi dibuka pada minggu 7 Des 2026, tanggalnya persis seperti di bawah.
+
 ## Template
 
 | Hari | Template                  | Gerakan (beban default)                                                                                                                                                      |
@@ -546,21 +548,21 @@ Semua gerakan default 3 set. Plank dan Side Plank dicatat dengan durasi: 3 × 60
 | Tanggal     | Template                  | Ringkasan                                                 |
 | ----------- | ------------------------- | --------------------------------------------------------- |
 | Sen, 7 Des  | Chest + Tricep + Shoulder | 7 gerakan · 21 set · 6.420 kg · 62 mnt · PR Flat DB Press |
-| Jum, 4 Des  | Back + Biceps             | 6 gerakan · 21 set · 3.802 kg · 82 mnt · PR Lat Pulldown  |
+| Jum, 4 Des  | Back + Biceps             | 6 gerakan · 21 set · 4.257 kg · 82 mnt · PR Lat Pulldown  |
 | Rab, 2 Des  | Leg + Abs                 | 8 gerakan · 24 set · 14.380 kg · 71 mnt                   |
 | Sen, 30 Nov | Chest + Tricep + Shoulder | 7 gerakan · 21 set · 6.050 kg · 60 mnt                    |
 
 ## Analisis
 
 - Beban teratas Flat DB Press per sesi (each), delapan sesi: 12,5 · 12,5 · 15 · 15 · 15 · 15 · 15 · 17,5. PR terakhir 17,5 kg × 8, Est. 1RM 22,2 kg.
-- Volume per minggu (kg), mulai 19 Okt: 23.150 · 24.800 · 26.420 · 28.910 · 25.640 · 19.870 · 24.232 · 6.420 (minggu berjalan). Tertinggi 9 Nov; terendah 23 Nov.
+- Volume per minggu (kg), mulai 19 Okt: 23.150 · 24.800 · 26.420 · 28.910 · 25.640 · 19.870 · 24.687 · 6.420 (minggu berjalan). Tertinggi 9 Nov; terendah 23 Nov.
 - Volume per otot, 8 minggu terakhir: Kaki 38% · Punggung 17% · Dada 15% · Bahu 12% · Lengan 10% · Core 8%.
 - PR: Flat DB Press 17,5 each × 8 (7 Des) · Calf Raise 100 × 15 (2 Des) · Lat Pulldown 35 × 10 (4 Des) · Shoulder Press 32,5 × 6 (23 Nov).
 - Minggu ini: 1 dari 3 sesi selesai, total volume 6.420 kg.
 
 ## Recap Sesi (Jum, 4 Des 2026, Back + Biceps, mulai 09:44)
 
-21 set, durasi 1:22:01, total reps 188, total volume 3.802 kg, 6 gerakan, 1 PR baru (Lat Pulldown 35 × 10, Est. 1RM 46,7 kg). Set per kelompok otot: Punggung 12, Lengan 9. Rincian (reps × beban kg):
+21 set, durasi 1:22:01, total reps 188, total volume 4.257 kg (Forearm Curl memakai Each, volumenya dihitung dua kali), 6 gerakan, 1 PR baru (Lat Pulldown 35 × 10, Est. 1RM 46,7 kg). Set per kelompok otot: Punggung 12, Lengan 9. Rincian (reps × beban kg):
 
 | Kelompok | Gerakan       | Set                                                    |
 | -------- | ------------- | ------------------------------------------------------ |
@@ -569,4 +571,4 @@ Semua gerakan default 3 set. Plank dan Side Plank dicatat dengan durasi: 3 × 60
 | Punggung | Rear Delt Fly | 10 × 20 · 15 × 20                                      |
 | Punggung | Face Pull     | 10 × 25 · 8 × 25 · 8 × 25 · 8 × 25                     |
 | Lengan   | Hammer Curl   | 13 × 10 · 8 × 10 · 7 × 10 · 10 × 13 · 10 × 13 · 9 × 13 |
-| Lengan   | Forearm Curl  | 9 × 17,5 · 10 × 17,5 · 7 × 17,5                        |
+| Lengan   | Forearm Curl  | 9 × 17,5 · 10 × 17,5 · 7 × 17,5 (each)                 |
